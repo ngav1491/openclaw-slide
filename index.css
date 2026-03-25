@@ -1,0 +1,190 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #070b17;
+  --bg-secondary: #0a1022;
+  --bg-tertiary: #10172f;
+  --panel: rgba(14, 20, 39, 0.78);
+  --panel-strong: rgba(18, 26, 49, 0.92);
+  --panel-soft: rgba(255, 255, 255, 0.05);
+  --line: rgba(146, 167, 255, 0.16);
+  --line-strong: rgba(146, 167, 255, 0.28);
+  --text-primary: #f5f7ff;
+  --text-secondary: #d6ddff;
+  --text-muted: #9ea8cb;
+  --accent-cyan: #65e6ff;
+  --accent-blue: #7aa2ff;
+  --accent-violet: #a989ff;
+  --accent-pink: #ff7de1;
+  --accent-gold: #ffca70;
+  --accent-green: #5ff2c0;
+  --accent-danger: #ff7f8a;
+  --font-display: 'Plus Jakarta Sans', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --shadow-xl: 0 38px 120px rgba(0, 0, 0, 0.42);
+  --radius-xl: 32px;
+  --radius-lg: 24px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  background:
+    radial-gradient(circle at 18% 18%, rgba(101, 230, 255, 0.18), transparent 18%),
+    radial-gradient(circle at 85% 16%, rgba(255, 125, 225, 0.1), transparent 20%),
+    radial-gradient(circle at 50% 100%, rgba(122, 162, 255, 0.12), transparent 24%),
+    linear-gradient(145deg, #060912 0%, #090e1d 42%, #111937 100%);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  width: 34rem;
+  height: 34rem;
+  border-radius: 999px;
+  filter: blur(72px);
+  pointer-events: none;
+  opacity: 0.38;
+  z-index: 0;
+}
+
+body::before {
+  top: -12rem;
+  left: -10rem;
+  background: radial-gradient(circle, rgba(101, 230, 255, 0.4), transparent 62%);
+}
+
+body::after {
+  right: -12rem;
+  bottom: -12rem;
+  background: radial-gradient(circle, rgba(169, 137, 255, 0.28), transparent 62%);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  font-family: var(--font-display);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+}
+
+p,
+li,
+span {
+  font-family: var(--font-body);
+}
+
+p,
+li {
+  margin: 0;
+  line-height: 1.68;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.text-secondary {
+  color: var(--text-secondary);
+}
+
+.title-gradient {
+  background: linear-gradient(120deg, #ffffff 0%, var(--accent-cyan) 45%, var(--accent-blue) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glass-panel {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.02)),
+    var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.glass-panel-strong {
+  background:
+    radial-gradient(circle at top right, rgba(101, 230, 255, 0.14), transparent 28%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02)),
+    var(--panel-strong);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-xl);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.52rem 0.88rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.05);
+  color: #d9e1ff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  width: fit-content;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.eyebrow-pill::before {
+  content: '';
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-violet));
+  box-shadow: 0 0 0 6px rgba(101, 230, 255, 0.08);
+}
+
+.image-fade {
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.98), rgba(0, 0, 0, 0.9) 70%, rgba(0, 0, 0, 0.2));
+}
+
+.slide-scroll::-webkit-scrollbar {
+  width: 10px;
+}
+
+.slide-scroll::-webkit-scrollbar-thumb {
+  background: rgba(122, 162, 255, 0.25);
+  border-radius: 999px;
+}
