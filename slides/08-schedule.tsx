@@ -26,8 +26,8 @@ const agentRoles = [
 export default function ScheduleSlide() {
   return (
     <SlideLayout>
-      <AnimatedContainer className="grid h-full gap-7 xl:grid-cols-[0.95fr_1.05fr]">
-        <div className="flex flex-col gap-6">
+      <AnimatedContainer className="grid h-full gap-7 xl:grid-cols-[1fr_1fr] xl:grid-rows-[auto_1fr] xl:items-start">
+        <div className="flex flex-col gap-6 xl:col-span-2">
           <AnimatedItem>
             <SlideHeader
               eyebrow="Tự động hóa theo lịch & đa agent"
@@ -46,51 +46,51 @@ export default function ScheduleSlide() {
           </AnimatedItem>
         </div>
 
-        <div className="grid gap-5 xl:grid-rows-[1fr_auto]">
+        <div className="flex flex-col gap-4">
           <AnimatedItem>
             <ImagePanel
               src="/images/schedule.png"
               alt="Minh họa schedule engine và multi-agent orchestration"
               caption="Orchestrator đóng vai trò trung tâm, nhận trigger, điều phối các agent chuyên trách và tổng hợp đầu ra cuối cùng."
-              className="image-panel-compact h-full"
+              className="max-h-[280px]"
               fit="contain"
             />
           </AnimatedItem>
 
-          <AnimatedItem className="grid gap-4 xl:grid-cols-[0.84fr_1.16fr]">
-            <div className="glass-panel rounded-[26px] p-5">
-              <div className="mb-4 flex items-center gap-3">
-                <div className="rounded-2xl bg-[var(--accent-cyan)]/12 p-3 text-[var(--accent-cyan)]">
-                  <CalendarClock size={20} />
-                </div>
-                <div>
-                  <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--accent-cyan)]">Schedule engine</p>
-                  <h3 className="mt-1 text-lg font-bold text-white">Cơ chế kích hoạt</h3>
-                </div>
+          <AnimatedItem className="glass-panel rounded-[26px] p-5">
+            <div className="mb-4 flex items-center gap-3">
+              <div className="rounded-2xl bg-[var(--accent-cyan)]/12 p-3 text-[var(--accent-cyan)]">
+                <CalendarClock size={20} />
               </div>
-              <div className="grid gap-3">
-                {triggerModes.map((trigger) => (
-                  <GlassCard key={trigger.title} title={trigger.title} subtitle={trigger.subtitle} accent={trigger.accent} compact />
-                ))}
+              <div>
+                <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--accent-cyan)]">Schedule engine</p>
+                <h3 className="mt-1 text-lg font-bold text-white">Cơ chế kích hoạt</h3>
               </div>
             </div>
+            <div className="grid gap-3">
+              {triggerModes.map((trigger) => (
+                <GlassCard key={trigger.title} title={trigger.title} subtitle={trigger.subtitle} accent={trigger.accent} compact />
+              ))}
+            </div>
+          </AnimatedItem>
+        </div>
 
-            <div className="glass-panel-strong rounded-[28px] p-5">
-              <div className="mb-4 flex items-center justify-between gap-3">
-                <div>
-                  <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--accent-violet)]">Multi-agent</p>
-                  <h3 className="mt-2 text-[1.4rem] font-bold text-white">Phân vai để tăng chiều sâu</h3>
-                </div>
-                <AccentBadge tone="blue">Pub/Sub orchestration</AccentBadge>
+        <div className="flex flex-col gap-4">
+          <AnimatedItem className="glass-panel-strong rounded-[28px] p-5">
+            <div className="mb-4 flex items-center justify-between gap-3">
+              <div>
+                <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--accent-violet)]">Multi-agent</p>
+                <h3 className="mt-2 text-[1.4rem] font-bold text-white">Phân vai để tăng chiều sâu</h3>
               </div>
-              <div className="grid gap-3 md:grid-cols-3 xl:grid-cols-1">
-                {agentRoles.map((agent) => (
-                  <GlassCard key={agent.title} title={agent.title} subtitle={agent.subtitle} icon={agent.icon} accent={agent.accent} compact />
-                ))}
-              </div>
-              <div className="mt-4 rounded-[22px] border border-white/8 bg-white/4 px-4 py-3 text-sm leading-6 text-[var(--text-secondary)]">
-                Orchestrator theo dõi trạng thái từng agent, kiểm soát retry, hợp nhất kết quả và chuyển đầu ra tới kênh hoặc hệ thống đích.
-              </div>
+              <AccentBadge tone="blue">Pub/Sub orchestration</AccentBadge>
+            </div>
+            <div className="grid gap-3 md:grid-cols-3 xl:grid-cols-1">
+              {agentRoles.map((agent) => (
+                <GlassCard key={agent.title} title={agent.title} subtitle={agent.subtitle} icon={agent.icon} accent={agent.accent} compact />
+              ))}
+            </div>
+            <div className="mt-4 rounded-[22px] border border-white/8 bg-white/4 px-4 py-3 text-sm leading-6 text-[var(--text-secondary)]">
+              Orchestrator theo dõi trạng thái từng agent, kiểm soát retry, hợp nhất kết quả và chuyển đầu ra tới kênh hoặc hệ thống đích.
             </div>
           </AnimatedItem>
         </div>

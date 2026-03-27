@@ -34,14 +34,24 @@ const memoryFlow = [
 export default function MemorySlide() {
   return (
     <SlideLayout>
-      <AnimatedContainer className="grid h-full gap-7 xl:grid-cols-[1.12fr_0.88fr]">
-        <div className="grid gap-5 xl:grid-rows-[1fr_auto]">
+      <AnimatedContainer className="grid h-full gap-7 xl:grid-cols-[1fr_1fr] xl:grid-rows-[auto_1fr] xl:items-start">
+        <div className="flex flex-col gap-6 xl:col-span-2">
+          <AnimatedItem>
+            <SlideHeader
+              eyebrow="Hệ thống bộ nhớ lai"
+              title={<>Context được duy trì như một <span className="title-gradient">tài sản dài hạn</span></>}
+              description="Điểm khác biệt quan trọng của OpenClaw là xem memory như một hệ thống kiến trúc độc lập: có cấu trúc file rõ ràng, có cơ chế cập nhật, có khả năng truy xuất và có chiến lược đồng bộ với session hiện tại."
+            />
+          </AnimatedItem>
+        </div>
+
+        <div className="flex flex-col gap-4">
           <AnimatedItem>
             <ImagePanel
               src="/images/memory.png"
               alt="Minh họa hybrid memory architecture"
               caption="OpenClaw kết hợp file-based persistent memory, session context, vector retrieval và cache để duy trì ngữ cảnh vừa sâu vừa linh hoạt."
-              className="h-full"
+              className="max-h-[320px]"
             />
           </AnimatedItem>
 
@@ -52,15 +62,7 @@ export default function MemorySlide() {
           </AnimatedItem>
         </div>
 
-        <div className="flex flex-col gap-6">
-          <AnimatedItem>
-            <SlideHeader
-              eyebrow="Hệ thống bộ nhớ lai"
-              title={<>Context được duy trì như một <span className="title-gradient">tài sản dài hạn</span></>}
-              description="Điểm khác biệt quan trọng của OpenClaw là xem memory như một hệ thống kiến trúc độc lập: có cấu trúc file rõ ràng, có cơ chế cập nhật, có khả năng truy xuất và có chiến lược đồng bộ với session hiện tại."
-            />
-          </AnimatedItem>
-
+        <div className="flex flex-col gap-4">
           <AnimatedItem>
             <BulletList items={memoryFlow} />
           </AnimatedItem>

@@ -1,6 +1,15 @@
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap');
 @import "tailwindcss";
 
+/* Preconnect to Google Fonts for faster loading */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('https://fonts.gstatic.com/s/manrope/v15/xn7gYHE41ni1AdIRggexSg.woff2') format('woff2');
+}
+
 :root {
   --bg-primary: #070b17;
   --bg-secondary: #0a1022;
@@ -49,10 +58,19 @@ body {
     radial-gradient(circle at 50% 100%, rgba(122, 162, 255, 0.12), transparent 24%),
     linear-gradient(145deg, #060912 0%, #090e1d 42%, #111937 100%);
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
   text-rendering: optimizeLegibility;
 }
 
+/* Focus visible for keyboard navigation */
+*:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Body ambient glow effects */
 body::before,
 body::after {
   content: '';
@@ -78,6 +96,7 @@ body::after {
   background: radial-gradient(circle, rgba(169, 137, 255, 0.28), transparent 62%);
 }
 
+/* Typography */
 h1,
 h2,
 h3,
@@ -86,7 +105,7 @@ h5,
 h6 {
   margin: 0;
   font-family: var(--font-display);
-  line-height: 1.04;
+  line-height: 1.08;
   letter-spacing: -0.04em;
 }
 
@@ -99,7 +118,7 @@ span {
 p,
 li {
   margin: 0;
-  line-height: 1.68;
+  line-height: 1.7;
 }
 
 img {
@@ -115,6 +134,7 @@ select {
   font: inherit;
 }
 
+/* Utility classes */
 .text-muted {
   color: var(--text-muted);
 }
@@ -123,6 +143,7 @@ select {
   color: var(--text-secondary);
 }
 
+/* Title gradient with improved contrast */
 .title-gradient {
   background: linear-gradient(120deg, #ffffff 0%, var(--accent-cyan) 45%, var(--accent-blue) 100%);
   -webkit-background-clip: text;
@@ -130,6 +151,7 @@ select {
   color: transparent;
 }
 
+/* Glass panel with subtle gradient overlay */
 .glass-panel {
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.018)),
@@ -151,16 +173,18 @@ select {
   -webkit-backdrop-filter: blur(18px);
 }
 
+/* Card hover with scale effect */
 .card-elevated {
   transition: transform 260ms ease, border-color 260ms ease, box-shadow 260ms ease;
 }
 
 .card-elevated:hover {
-  transform: translateY(-4px);
+  transform: translateY(-4px) scale(1.01);
   border-color: rgba(146, 167, 255, 0.34);
   box-shadow: 0 24px 56px rgba(0, 0, 0, 0.16);
 }
 
+/* Eyebrow pill with gradient indicator */
 .eyebrow-pill {
   display: inline-flex;
   align-items: center;
@@ -187,10 +211,13 @@ select {
   box-shadow: 0 0 0 6px rgba(101, 230, 255, 0.08);
 }
 
+/* Image fade effect */
 .image-fade {
   mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.98), rgba(0, 0, 0, 0.9) 70%, rgba(0, 0, 0, 0.2));
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.98), rgba(0, 0, 0, 0.9) 70%, rgba(0, 0, 0, 0.2));
 }
 
+/* Scrollbar styling */
 .slide-scroll::-webkit-scrollbar {
   width: 10px;
 }
@@ -200,6 +227,12 @@ select {
   border-radius: 999px;
 }
 
+.slide-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 999px;
+}
+
+/* Slide layouts */
 .compact-slide {
   padding-inline: 84px;
   padding-top: 72px;
@@ -244,6 +277,7 @@ select {
   max-height: 100%;
 }
 
+/* Responsive adjustments */
 @media (max-width: 1440px), (max-height: 900px) {
   .compact-slide {
     padding-inline: 72px;
@@ -252,6 +286,30 @@ select {
   }
 }
 
+/* Tablet responsive */
+@media (max-width: 1024px) {
+  .compact-slide {
+    padding-inline: 48px;
+    padding-top: 60px;
+    padding-bottom: 100px;
+  }
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .compact-slide {
+    padding-inline: 24px;
+    padding-top: 48px;
+    padding-bottom: 80px;
+  }
+
+  .glass-panel,
+  .glass-panel-strong {
+    border-radius: 20px !important;
+  }
+}
+
+/* Reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -265,4 +323,66 @@ select {
   .card-elevated:hover {
     transform: none;
   }
+}
+
+/* Print styles for PDF export */
+@media print {
+  body {
+    background: white !important;
+    color: #1a1a1a !important;
+  }
+
+  body::before,
+  body::after {
+    display: none !important;
+  }
+
+  .pointer-events-none {
+    display: none !important;
+  }
+
+  .fixed {
+    position: relative !important;
+  }
+
+  .glass-panel,
+  .glass-panel-strong {
+    background: #f8f9fa !important;
+    border: 1px solid #e0e0e0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .title-gradient {
+    background: linear-gradient(120deg, #1a1a1a 0%, #2563eb 100%) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+  }
+
+  .slide-layout {
+    page-break-after: always !important;
+    min-height: 100vh !important;
+  }
+
+  /* Ensure images print properly */
+  img {
+    max-width: 100% !important;
+    page-break-inside: avoid !important;
+  }
+}
+
+/* Selection styling */
+::selection {
+  background: rgba(101, 230, 255, 0.3);
+  color: white;
+}
+
+::-moz-selection {
+  background: rgba(101, 230, 255, 0.3);
+  color: white;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
 }

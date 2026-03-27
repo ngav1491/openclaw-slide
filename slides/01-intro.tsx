@@ -76,17 +76,17 @@ export default function IntroSlide() {
           </AnimatedItem>
         </div>
 
-        <div className="grid gap-5 xl:grid-rows-[1fr_auto]">
-          <AnimatedItem>
+        <div className="grid gap-5 xl:grid-cols-[1fr_1fr] xl:grid-rows-[auto_1fr] xl:items-start">
+          <AnimatedItem className="xl:col-span-2">
             <ImagePanel
               src="/images/title.png"
               alt="Minh họa tổng quan OpenClaw"
               caption="Từ trái sang phải: channel, runtime, memory, tool layer và các lớp kiểm soát vận hành tạo thành một hệ thống orchestration hoàn chỉnh."
-              className="h-full"
+              className="max-h-[340px]"
             />
           </AnimatedItem>
 
-          <AnimatedItem className="grid gap-4 md:grid-cols-[1.05fr_0.95fr_1fr]">
+          <AnimatedItem className="xl:col-span-2 grid gap-4 md:grid-cols-[1.05fr_0.95fr_1fr]">
             <GlassCard title="Channel layer" subtitle="Telegram, Discord, REST API, webhook" icon={<Network size={20} />} accent="cyan" compact />
             <GlassCard title="Memory fabric" subtitle="SOUL.md, USER.md, MEMORY.md, session context" icon={<Database size={20} />} accent="green" compact />
             <GlassCard title="Agent runtime" subtitle="Input, context, routing, execution, output" icon={<Cpu size={20} />} accent="gold" compact />

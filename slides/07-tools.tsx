@@ -30,8 +30,8 @@ const toolGroups = [
 export default function ToolSlide() {
   return (
     <SlideLayout>
-      <AnimatedContainer className="grid h-full gap-7 xl:grid-cols-[0.94fr_1.06fr]">
-        <div className="flex flex-col gap-6">
+      <AnimatedContainer className="grid h-full gap-7 xl:grid-cols-[1fr_1fr] xl:grid-rows-[auto_1fr] xl:items-start">
+        <div className="flex flex-col gap-6 xl:col-span-2">
           <AnimatedItem>
             <SlideHeader
               eyebrow="Lớp công cụ & kiểm soát thực thi"
@@ -50,58 +50,56 @@ export default function ToolSlide() {
           </AnimatedItem>
         </div>
 
-        <div className="grid gap-5 xl:grid-rows-[1fr_auto]">
+        <div className="flex flex-col gap-4">
           <AnimatedItem>
             <ImagePanel
               src="/images/tools.png"
               alt="Minh họa vòng kiểm soát thực thi công cụ"
               caption="Một tool call chỉ được phép đi tiếp khi vượt qua được các bước chuẩn hóa đầu vào, phân quyền và kiểm tra an toàn thực thi."
-              className="image-panel-compact h-full"
+              className="max-h-[280px]"
               fit="contain"
             />
           </AnimatedItem>
+        </div>
 
-          <AnimatedItem className="grid gap-4 xl:grid-cols-[1.08fr_0.92fr]">
-            <div className="glass-panel-strong rounded-[28px] p-5">
-              <div className="mb-4 flex items-center justify-between gap-3">
-                <div>
-                  <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--accent-cyan)]">Execution loop</p>
-                  <h3 className="mt-2 text-[1.45rem] font-bold text-white">Chuỗi thực thi chuẩn hóa</h3>
-                </div>
-                <AccentBadge tone="green">Safety first</AccentBadge>
+        <div className="flex flex-col gap-4">
+          <AnimatedItem className="glass-panel-strong rounded-[28px] p-5">
+            <div className="mb-4 flex items-center justify-between gap-3">
+              <div>
+                <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--accent-cyan)]">Execution loop</p>
+                <h3 className="mt-2 text-[1.45rem] font-bold text-white">Chuỗi thực thi chuẩn hóa</h3>
               </div>
-              <div className="grid gap-3">
-                {executionStages.map((stage) => (
-                  <GlassCard key={stage.title} title={stage.title} subtitle={stage.subtitle} accent={stage.accent} compact />
-                ))}
+              <AccentBadge tone="green">Safety first</AccentBadge>
+            </div>
+            <div className="grid gap-3">
+              {executionStages.map((stage) => (
+                <GlassCard key={stage.title} title={stage.title} subtitle={stage.subtitle} accent={stage.accent} compact />
+              ))}
+            </div>
+          </AnimatedItem>
+
+          <AnimatedItem className="glass-panel rounded-[26px] p-5">
+            <div className="mb-4 flex items-center gap-3">
+              <div className="rounded-2xl bg-[var(--accent-green)]/12 p-3 text-[var(--accent-green)]">
+                <ShieldCheck size={20} />
+              </div>
+              <div>
+                <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--accent-green)]">Safety controls</p>
+                <h3 className="mt-1 text-lg font-bold text-white">Cơ chế bảo vệ mặc định</h3>
               </div>
             </div>
-
-            <div className="grid gap-4">
-              <div className="glass-panel rounded-[26px] p-5">
-                <div className="mb-4 flex items-center gap-3">
-                  <div className="rounded-2xl bg-[var(--accent-green)]/12 p-3 text-[var(--accent-green)]">
-                    <ShieldCheck size={20} />
-                  </div>
-                  <div>
-                    <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--accent-green)]">Safety controls</p>
-                    <h3 className="mt-1 text-lg font-bold text-white">Cơ chế bảo vệ mặc định</h3>
-                  </div>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  <AccentBadge tone="cyan">Schema validation</AccentBadge>
-                  <AccentBadge tone="violet">RBAC</AccentBadge>
-                  <AccentBadge tone="gold">Timeout</AccentBadge>
-                  <AccentBadge tone="green">Sandbox</AccentBadge>
-                </div>
-              </div>
-
-              <div className="grid gap-3 sm:grid-cols-2">
-                {toolGroups.map((tool) => (
-                  <GlassCard key={tool.title} title={tool.title} icon={tool.icon} accent={tool.accent} compact className="min-h-[112px]" />
-                ))}
-              </div>
+            <div className="flex flex-wrap gap-2">
+              <AccentBadge tone="cyan">Schema validation</AccentBadge>
+              <AccentBadge tone="violet">RBAC</AccentBadge>
+              <AccentBadge tone="gold">Timeout</AccentBadge>
+              <AccentBadge tone="green">Sandbox</AccentBadge>
             </div>
+          </AnimatedItem>
+
+          <AnimatedItem className="grid gap-3 sm:grid-cols-2">
+            {toolGroups.map((tool) => (
+              <GlassCard key={tool.title} title={tool.title} icon={tool.icon} accent={tool.accent} compact className="min-h-[112px]" />
+            ))}
           </AnimatedItem>
         </div>
       </AnimatedContainer>
