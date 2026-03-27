@@ -30,7 +30,7 @@ const toolGroups = [
 export default function ToolSlide() {
   return (
     <SlideLayout>
-      <AnimatedContainer className="grid h-full gap-7 xl:grid-cols-[0.9fr_1.1fr]">
+      <AnimatedContainer className="grid h-full gap-7 xl:grid-cols-[0.94fr_1.06fr]">
         <div className="flex flex-col gap-6">
           <AnimatedItem>
             <SlideHeader
@@ -44,9 +44,9 @@ export default function ToolSlide() {
             <BulletList items={safeguards} />
           </AnimatedItem>
 
-          <AnimatedItem className="grid gap-4 md:grid-cols-2">
-            <MetricsCard metric="4" label="Cổng kiểm soát" description="Parse, schema, RBAC và sandbox trước khi chạy" accentColor="cyan" />
-            <MetricsCard metric="6+" label="Nhóm công cụ" description="File, web, email, lịch, shell, automation" accentColor="gold" />
+          <AnimatedItem className="grid gap-4 md:grid-cols-[0.95fr_1.05fr]">
+            <MetricsCard metric="4 gates" label="Control plane" description="Parse, schema, RBAC và sandbox trước khi chạy" accentColor="cyan" />
+            <MetricsCard metric="6+ tools" label="Execution surface" description="File, web, email, lịch, shell, automation" accentColor="gold" />
           </AnimatedItem>
         </div>
 
@@ -56,11 +56,12 @@ export default function ToolSlide() {
               src="/images/tools.png"
               alt="Minh họa vòng kiểm soát thực thi công cụ"
               caption="Một tool call chỉ được phép đi tiếp khi vượt qua được các bước chuẩn hóa đầu vào, phân quyền và kiểm tra an toàn thực thi."
-              className="h-full min-h-[390px]"
+              className="image-panel-compact h-full"
+              fit="contain"
             />
           </AnimatedItem>
 
-          <AnimatedItem className="grid gap-4 xl:grid-cols-[1.1fr_0.9fr]">
+          <AnimatedItem className="grid gap-4 xl:grid-cols-[1.08fr_0.92fr]">
             <div className="glass-panel-strong rounded-[28px] p-5">
               <div className="mb-4 flex items-center justify-between gap-3">
                 <div>

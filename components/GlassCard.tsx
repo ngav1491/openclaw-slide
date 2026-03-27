@@ -33,13 +33,14 @@ export function GlassCard({
   const accentClasses = accentMap[accent];
 
   return (
-    <div className={`glass-panel relative overflow-hidden rounded-[26px] ${compact ? 'p-4' : 'p-6'} ${className}`}>
+    <div className={`glass-panel card-elevated relative overflow-hidden rounded-[28px] ${compact ? 'p-4' : 'p-6'} ${className}`}>
       <div className={`absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r ${accentClasses}`} />
       <div className="absolute -right-10 top-[-2.5rem] h-24 w-24 rounded-full bg-white/6 blur-2xl" />
+      <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.05),transparent_38%)] opacity-50" />
 
       {(icon || title || subtitle) && (
         <div className={`${compact ? 'mb-3' : 'mb-4'} relative z-10`}>
-          {icon && <div className={`mb-3 inline-flex rounded-2xl bg-white/5 p-3 ${accentClasses.split(' ').pop()}`}>{icon}</div>}
+          {icon && <div className={`mb-3 inline-flex rounded-2xl border border-white/8 bg-white/6 p-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] ${accentClasses.split(' ').pop()}`}>{icon}</div>}
           <h3 className={`${compact ? 'text-lg' : 'text-[1.35rem]'} font-bold tracking-tight text-white`}>{title}</h3>
           {subtitle && <p className="mt-2 text-sm leading-6 text-[var(--text-muted)]">{subtitle}</p>}
         </div>

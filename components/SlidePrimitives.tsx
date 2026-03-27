@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 
 interface SlideHeaderProps {
   eyebrow: string;
@@ -18,6 +18,7 @@ interface ImagePanelProps {
   alt: string;
   caption?: string;
   className?: string;
+  fit?: 'cover' | 'contain';
 }
 
 interface BulletListProps {
@@ -38,12 +39,12 @@ export function SlideHeader({ eyebrow, title, description, align = 'left', class
   const alignment = align === 'center' ? 'items-center text-center' : 'items-start text-left';
 
   return (
-    <div className={`flex flex-col ${alignment} ${className}`}>
+    <div className={`slide-header-safe flex flex-col ${alignment} ${className}`}>
       <span className="eyebrow-pill">{eyebrow}</span>
-      <div className="mt-5 max-w-[820px] text-[3.55rem] font-extrabold leading-[1.02] tracking-[-0.05em] text-white lg:text-[4.1rem]">
+      <div className="mt-5 max-w-[960px] text-[3.25rem] font-extrabold leading-[0.98] tracking-[-0.06em] text-white lg:text-[4.55rem]">
         {title}
       </div>
-      <div className="mt-5 max-w-[760px] text-[1.08rem] leading-8 text-[var(--text-secondary)] lg:text-[1.12rem]">
+      <div className="mt-5 max-w-[820px] text-[1rem] leading-7 text-[var(--text-secondary)] lg:text-[1.06rem] lg:leading-8">
         {description}
       </div>
     </div>
@@ -58,12 +59,23 @@ export function AccentBadge({ children, tone = 'cyan' }: AccentBadgeProps) {
   );
 }
 
-export function ImagePanel({ src, alt, caption, className = '' }: ImagePanelProps) {
+export function ImagePanel({ src, alt, caption, className = '', fit = 'cover' }: ImagePanelProps) {
+  const [hasError, setHasError] = useState(false);
+
   return (
-    <div className={`glass-panel-strong relative overflow-hidden rounded-[30px] p-3 ${className}`}>
+    <div className={`slide-image-safe glass-panel-strong relative overflow-hidden rounded-[30px] p-3 ${className}`}>
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(101,230,255,0.12),transparent_26%)]" />
-      <div className="relative overflow-hidden rounded-[24px] border border-white/8 bg-[var(--bg-secondary)]">
-        <img src={src} alt={alt} className="image-fade h-full w-full object-cover" />
+      <div className="relative h-full overflow-hidden rounded-[24px] border border-white/8 bg-[var(--bg-secondary)]">
+        {hasError ? (
+          <div className="flex h-full min-h-[260px] items-end bg-[radial-gradient(circle_at_top_left,rgba(101,230,255,0.14),transparent_22%),radial-gradient(circle_at_80%_20%,rgba(169,137,255,0.18),transparent_26%),linear-gradient(145deg,rgba(8,13,26,0.95),rgba(14,20,39,0.9))] p-6">
+            <div className="max-w-[28rem] rounded-[22px] border border-white/10 bg-black/20 px-5 py-4 backdrop-blur-md">
+              <p className="text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-[var(--accent-cyan)]">Image placeholder</p>
+              <p className="mt-3 text-base leading-7 text-white/80">Asset chưa tải được. Layout vẫn giữ nguyên để không làm vỡ nhịp thị giác của slide.</p>
+            </div>
+          </div>
+        ) : (
+          <img src={src} alt={alt} className={`image-fade h-full w-full ${fit === 'contain' ? 'object-contain' : 'object-cover'}`} onError={() => setHasError(true)} />
+        )}
         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(5,9,18,0.04),rgba(5,9,18,0.22)_62%,rgba(5,9,18,0.82))]" />
         {caption && (
           <div className="absolute bottom-0 left-0 right-0 px-5 py-4 text-sm leading-6 text-white/82">
@@ -77,11 +89,11 @@ export function ImagePanel({ src, alt, caption, className = '' }: ImagePanelProp
 
 export function BulletList({ items, className = '' }: BulletListProps) {
   return (
-    <div className={`space-y-3 ${className}`}>
+    <div className={`slide-bullet-safe space-y-3.5 ${className}`}>
       {items.map((item) => (
-        <div key={item} className="glass-panel flex items-start gap-3 rounded-[22px] px-4 py-3">
-          <span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-gradient-to-br from-[var(--accent-cyan)] to-[var(--accent-blue)]" />
-          <p className="text-[0.98rem] leading-7 text-[var(--text-secondary)]">{item}</p>
+        <div key={item} className="glass-panel flex items-start gap-4 rounded-[24px] px-4 py-3.5">
+          <span className="mt-1.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/5 text-[0.72rem] font-bold text-[var(--accent-cyan)]">•</span>
+          <p className="text-[1rem] leading-7 text-[var(--text-secondary)]">{item}</p>
         </div>
       ))}
     </div>

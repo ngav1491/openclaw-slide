@@ -26,7 +26,7 @@ const agentRoles = [
 export default function ScheduleSlide() {
   return (
     <SlideLayout>
-      <AnimatedContainer className="grid h-full gap-7 xl:grid-cols-[0.92fr_1.08fr]">
+      <AnimatedContainer className="grid h-full gap-7 xl:grid-cols-[0.95fr_1.05fr]">
         <div className="flex flex-col gap-6">
           <AnimatedItem>
             <SlideHeader
@@ -40,9 +40,9 @@ export default function ScheduleSlide() {
             <BulletList items={orchestrations} />
           </AnimatedItem>
 
-          <AnimatedItem className="grid gap-4 md:grid-cols-2">
-            <MetricsCard metric="3" label="Loại trigger" description="CRON, BEAT và EVENT cho các workflow tự động" accentColor="cyan" />
-            <MetricsCard metric="N" label="Agent chuyên trách" description="Tăng chất lượng bằng cách chia vai trò theo nhiệm vụ" accentColor="violet" />
+          <AnimatedItem className="grid gap-4 md:grid-cols-[1fr_1fr]">
+            <MetricsCard metric="3 modes" label="Trigger types" description="CRON, BEAT và EVENT cho các workflow tự động" accentColor="cyan" />
+            <MetricsCard metric="N roles" label="Specialists" description="Tăng chất lượng bằng cách chia vai trò theo nhiệm vụ" accentColor="violet" />
           </AnimatedItem>
         </div>
 
@@ -52,11 +52,12 @@ export default function ScheduleSlide() {
               src="/images/schedule.png"
               alt="Minh họa schedule engine và multi-agent orchestration"
               caption="Orchestrator đóng vai trò trung tâm, nhận trigger, điều phối các agent chuyên trách và tổng hợp đầu ra cuối cùng."
-              className="h-full min-h-[390px]"
+              className="image-panel-compact h-full"
+              fit="contain"
             />
           </AnimatedItem>
 
-          <AnimatedItem className="grid gap-4 xl:grid-cols-[0.88fr_1.12fr]">
+          <AnimatedItem className="grid gap-4 xl:grid-cols-[0.84fr_1.16fr]">
             <div className="glass-panel rounded-[26px] p-5">
               <div className="mb-4 flex items-center gap-3">
                 <div className="rounded-2xl bg-[var(--accent-cyan)]/12 p-3 text-[var(--accent-cyan)]">

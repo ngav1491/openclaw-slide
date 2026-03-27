@@ -26,7 +26,7 @@ const operations = [
 export default function DeploymentSlide() {
   return (
     <SlideLayout>
-      <AnimatedContainer className="grid h-full gap-7 xl:grid-cols-[0.9fr_1.1fr]">
+      <AnimatedContainer className="grid h-full gap-7 xl:grid-cols-[0.96fr_1.04fr]">
         <div className="flex flex-col gap-6">
           <AnimatedItem>
             <SlideHeader
@@ -40,9 +40,9 @@ export default function DeploymentSlide() {
             <BulletList items={deploymentPrinciples} />
           </AnimatedItem>
 
-          <AnimatedItem className="grid gap-4 md:grid-cols-2">
+          <AnimatedItem className="grid gap-4 md:grid-cols-[1.08fr_0.92fr]">
             <MetricsCard metric="Stateless" label="Runtime instances" description="Triển khai linh hoạt trên cloud, on-premise hoặc hybrid" accentColor="cyan" />
-            <MetricsCard metric="3" label="Shared services" description="DB, cache và object storage cho toàn cụm" accentColor="green" />
+            <MetricsCard metric="3 services" label="Shared core" description="DB, cache và object storage cho toàn cụm" accentColor="green" />
           </AnimatedItem>
         </div>
 
@@ -52,11 +52,12 @@ export default function DeploymentSlide() {
               src="/images/deploy.png"
               alt="Minh họa kiến trúc triển khai OpenClaw"
               caption="Load balancer điều phối lưu lượng đến nhiều instance OpenClaw, trong khi dữ liệu được tập trung về các dịch vụ dùng chung để hỗ trợ scale ngang và tính sẵn sàng cao."
-              className="h-full min-h-[390px]"
+              className="image-panel-medium h-full"
+              fit="contain"
             />
           </AnimatedItem>
 
-          <AnimatedItem className="grid gap-4 xl:grid-cols-[1.02fr_0.98fr]">
+          <AnimatedItem className="grid gap-4 xl:grid-cols-[1.06fr_0.94fr]">
             <div className="glass-panel-strong rounded-[28px] p-5">
               <div className="mb-4 flex items-center justify-between gap-3">
                 <div>

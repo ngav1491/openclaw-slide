@@ -34,18 +34,18 @@ const memoryFlow = [
 export default function MemorySlide() {
   return (
     <SlideLayout>
-      <AnimatedContainer className="grid h-full gap-7 xl:grid-cols-[1.08fr_0.92fr]">
+      <AnimatedContainer className="grid h-full gap-7 xl:grid-cols-[1.12fr_0.88fr]">
         <div className="grid gap-5 xl:grid-rows-[1fr_auto]">
           <AnimatedItem>
             <ImagePanel
               src="/images/memory.png"
               alt="Minh họa hybrid memory architecture"
               caption="OpenClaw kết hợp file-based persistent memory, session context, vector retrieval và cache để duy trì ngữ cảnh vừa sâu vừa linh hoạt."
-              className="h-full min-h-[390px]"
+              className="h-full"
             />
           </AnimatedItem>
 
-          <AnimatedItem className="grid gap-4 md:grid-cols-3">
+          <AnimatedItem className="grid gap-4 md:grid-cols-[0.95fr_1fr_1.05fr]">
             <GlassCard title="Session" subtitle="Ngữ cảnh ngắn hạn trong phiên" icon={<Clock3 size={20} />} accent="blue" compact />
             <GlassCard title="Vector store" subtitle="Semantic retrieval top-k" icon={<Layers3 size={20} />} accent="violet" compact />
             <GlassCard title="Cache layer" subtitle="Tăng tốc truy xuất và giảm lặp lại" icon={<Database size={20} />} accent="green" compact />

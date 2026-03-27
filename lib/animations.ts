@@ -1,21 +1,24 @@
 import type { Variants } from 'framer-motion';
 
 export const slideVariants: Variants = {
-    hidden: { opacity: 0, x: -20 },
+    hidden: { opacity: 0, y: 28, scale: 0.985 },
     show: {
         opacity: 1,
-        x: 0,
+        y: 0,
+        scale: 1,
         transition: {
-            duration: 0.3,
-            ease: 'easeOut',
-            staggerChildren: 0.08
+            duration: 0.55,
+            ease: [0.22, 1, 0.36, 1],
+            staggerChildren: 0.075,
+            delayChildren: 0.04,
         }
     },
     exit: {
         opacity: 0,
-        x: 20,
+        y: -18,
+        scale: 1.01,
         transition: {
-            duration: 0.2,
+            duration: 0.24,
             ease: 'easeIn'
         }
     }
@@ -32,12 +35,13 @@ export const containerVariants: Variants = {
 };
 
 export const itemVariants: Variants = {
-    hidden: { opacity: 0, y: 15 },
+    hidden: { opacity: 0, y: 24, filter: 'blur(10px)' },
     show: {
         opacity: 1,
         y: 0,
+        filter: 'blur(0px)',
         transition: {
-            duration: 0.3,
+            duration: 0.42,
             ease: [0.25, 0.8, 0.25, 1]
         }
     }

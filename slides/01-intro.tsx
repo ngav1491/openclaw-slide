@@ -36,8 +36,8 @@ const signalBadges = [
 export default function IntroSlide() {
   return (
     <SlideLayout hasAccentBar={false}>
-      <AnimatedContainer className="grid h-full gap-8 xl:grid-cols-[0.92fr_1.08fr]">
-        <div className="flex flex-col justify-between gap-6">
+      <AnimatedContainer className="grid h-full gap-8 xl:grid-cols-[0.98fr_1.02fr]">
+        <div className="flex flex-col justify-between gap-7">
           <div>
             <AnimatedItem>
               <SlideHeader
@@ -55,10 +55,10 @@ export default function IntroSlide() {
               ))}
             </AnimatedItem>
 
-            <AnimatedItem className="mt-8 grid gap-4 md:grid-cols-3">
-              <MetricsCard metric="5" label="Lớp kiến trúc" description="Từ kênh giao tiếp đến hạ tầng thực thi" accentColor="cyan" />
-              <MetricsCard metric="10" label="Bước xử lý" description="Lifecycle end-to-end cho mỗi yêu cầu" accentColor="blue" />
-              <MetricsCard metric="24/7" label="Khả năng vận hành" description="Hỗ trợ lịch, trigger và giám sát liên tục" accentColor="violet" />
+            <AnimatedItem className="mt-8 grid gap-4 md:grid-cols-[1.1fr_0.9fr_0.9fr]">
+              <MetricsCard metric="5 lớp" label="Hệ kiến trúc" description="Từ kênh giao tiếp đến hạ tầng thực thi" accentColor="cyan" />
+              <MetricsCard metric="10 bước" label="Lifecycle" description="End-to-end cho mỗi yêu cầu" accentColor="blue" />
+              <MetricsCard metric="24/7" label="Operations" description="Lịch, trigger và giám sát liên tục" accentColor="violet" />
             </AnimatedItem>
           </div>
 
@@ -82,14 +82,14 @@ export default function IntroSlide() {
               src="/images/title.png"
               alt="Minh họa tổng quan OpenClaw"
               caption="Từ trái sang phải: channel, runtime, memory, tool layer và các lớp kiểm soát vận hành tạo thành một hệ thống orchestration hoàn chỉnh."
-              className="h-full min-h-[360px]"
+              className="h-full"
             />
           </AnimatedItem>
 
-          <AnimatedItem className="grid gap-4 md:grid-cols-3">
-            <GlassCard title="Channel" subtitle="Telegram, Discord, REST API, webhook" icon={<Network size={20} />} accent="cyan" compact />
-            <GlassCard title="Memory" subtitle="SOUL.md, USER.md, MEMORY.md, session context" icon={<Database size={20} />} accent="green" compact />
-            <GlassCard title="Agent Runtime" subtitle="Input, context, routing, execution, output" icon={<Cpu size={20} />} accent="gold" compact />
+          <AnimatedItem className="grid gap-4 md:grid-cols-[1.05fr_0.95fr_1fr]">
+            <GlassCard title="Channel layer" subtitle="Telegram, Discord, REST API, webhook" icon={<Network size={20} />} accent="cyan" compact />
+            <GlassCard title="Memory fabric" subtitle="SOUL.md, USER.md, MEMORY.md, session context" icon={<Database size={20} />} accent="green" compact />
+            <GlassCard title="Agent runtime" subtitle="Input, context, routing, execution, output" icon={<Cpu size={20} />} accent="gold" compact />
           </AnimatedItem>
         </div>
       </AnimatedContainer>

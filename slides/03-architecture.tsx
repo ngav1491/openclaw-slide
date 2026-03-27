@@ -21,7 +21,7 @@ const layers = [
 export default function ArchitectureSlide() {
   return (
     <SlideLayout>
-      <AnimatedContainer className="grid h-full gap-7 xl:grid-cols-[0.82fr_1.18fr]">
+      <AnimatedContainer className="grid h-full gap-7 xl:grid-cols-[0.8fr_1.2fr]">
         <div className="flex flex-col gap-6">
           <AnimatedItem>
             <SlideHeader
@@ -55,14 +55,14 @@ export default function ArchitectureSlide() {
               src="/images/arch.png"
               alt="Sơ đồ kiến trúc nhiều lớp của OpenClaw"
               caption="Các lớp kiến trúc được phân tách để tối ưu khả năng mở rộng, khả năng quan sát và năng lực quản trị trong môi trường vận hành thực tế."
-              className="h-full min-h-[400px]"
+              className="h-full"
             />
           </AnimatedItem>
 
-          <AnimatedItem className="grid gap-4 md:grid-cols-3">
-            <MetricsCard metric="5" label="Lớp lõi" description="Channel, runtime, provider, tool, memory" accentColor="cyan" />
-            <MetricsCard metric="3" label="Module runtime" description="Input processor, context manager, output handler" accentColor="blue" />
-            <MetricsCard metric="1" label="Mục tiêu" description="Biến AI thành năng lực thực thi có thể kiểm soát" accentColor="gold" />
+          <AnimatedItem className="grid gap-4 md:grid-cols-[0.9fr_1fr_1.1fr]">
+            <MetricsCard metric="5 lớp" label="Lõi hệ thống" description="Channel, runtime, provider, tool, memory" accentColor="cyan" />
+            <MetricsCard metric="3 module" label="Runtime" description="Input processor, context manager, output handler" accentColor="blue" />
+            <MetricsCard metric="1 mục tiêu" label="Outcome" description="Biến AI thành năng lực thực thi có thể kiểm soát" accentColor="gold" />
           </AnimatedItem>
         </div>
       </AnimatedContainer>

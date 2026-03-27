@@ -73,7 +73,8 @@ export default function ClosingSlide() {
               src="/images/qa.png"
               alt="Màn hình tổng kết và hỏi đáp OpenClaw"
               caption="Cảm ơn anh/chị đã theo dõi. Sẵn sàng trao đổi sâu hơn về kiến trúc, khả năng tích hợp và lộ trình triển khai OpenClaw."
-              className="h-full min-h-[390px]"
+              className="image-panel-compact h-full"
+              fit="contain"
             />
           </AnimatedItem>
 

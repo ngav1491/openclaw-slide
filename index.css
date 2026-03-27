@@ -1,18 +1,18 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap');
 @import "tailwindcss";
 
 :root {
   --bg-primary: #070b17;
   --bg-secondary: #0a1022;
   --bg-tertiary: #10172f;
-  --panel: rgba(14, 20, 39, 0.78);
-  --panel-strong: rgba(18, 26, 49, 0.92);
+  --panel: rgba(15, 20, 38, 0.76);
+  --panel-strong: rgba(12, 18, 34, 0.92);
   --panel-soft: rgba(255, 255, 255, 0.05);
   --line: rgba(146, 167, 255, 0.16);
   --line-strong: rgba(146, 167, 255, 0.28);
   --text-primary: #f5f7ff;
-  --text-secondary: #d6ddff;
-  --text-muted: #9ea8cb;
+  --text-secondary: #dce4ff;
+  --text-muted: #a7b0d1;
   --accent-cyan: #65e6ff;
   --accent-blue: #7aa2ff;
   --accent-violet: #a989ff;
@@ -20,8 +20,8 @@
   --accent-gold: #ffca70;
   --accent-green: #5ff2c0;
   --accent-danger: #ff7f8a;
-  --font-display: 'Plus Jakarta Sans', sans-serif;
-  --font-body: 'Inter', sans-serif;
+  --font-display: 'Sora', sans-serif;
+  --font-body: 'Manrope', sans-serif;
   --shadow-xl: 0 38px 120px rgba(0, 0, 0, 0.42);
   --radius-xl: 32px;
   --radius-lg: 24px;
@@ -50,6 +50,7 @@ body {
     linear-gradient(145deg, #060912 0%, #090e1d 42%, #111937 100%);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  text-rendering: optimizeLegibility;
 }
 
 body::before,
@@ -131,10 +132,10 @@ select {
 
 .glass-panel {
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.02)),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.018)),
     var(--panel);
   border: 1px solid var(--line);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 18px 36px rgba(0, 0, 0, 0.12);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 }
@@ -150,6 +151,16 @@ select {
   -webkit-backdrop-filter: blur(18px);
 }
 
+.card-elevated {
+  transition: transform 260ms ease, border-color 260ms ease, box-shadow 260ms ease;
+}
+
+.card-elevated:hover {
+  transform: translateY(-4px);
+  border-color: rgba(146, 167, 255, 0.34);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.16);
+}
+
 .eyebrow-pill {
   display: inline-flex;
   align-items: center;
@@ -157,11 +168,11 @@ select {
   padding: 0.52rem 0.88rem;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.06);
   color: #d9e1ff;
   font-size: 0.78rem;
   font-weight: 800;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   width: fit-content;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
@@ -187,4 +198,71 @@ select {
 .slide-scroll::-webkit-scrollbar-thumb {
   background: rgba(122, 162, 255, 0.25);
   border-radius: 999px;
+}
+
+.compact-slide {
+  padding-inline: 84px;
+  padding-top: 72px;
+  padding-bottom: 112px;
+}
+
+.slide-safe {
+  min-height: 0;
+}
+
+.slide-safe > * {
+  min-height: 0;
+}
+
+.slide-header-safe {
+  min-height: 0;
+}
+
+.slide-image-safe {
+  min-height: 0 !important;
+  max-height: 100%;
+  align-self: start;
+}
+
+.slide-image-safe img {
+  max-height: 100%;
+}
+
+.image-panel-compact {
+  max-height: 58%;
+}
+
+.image-panel-medium {
+  max-height: 64%;
+}
+
+.image-panel-tall {
+  max-height: 72%;
+}
+
+.slide-bullet-safe {
+  max-height: 100%;
+}
+
+@media (max-width: 1440px), (max-height: 900px) {
+  .compact-slide {
+    padding-inline: 72px;
+    padding-top: 70px;
+    padding-bottom: 108px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .card-elevated:hover {
+    transform: none;
+  }
 }

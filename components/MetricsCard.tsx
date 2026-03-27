@@ -30,10 +30,11 @@ export function MetricsCard({
   className = '',
 }: MetricsCardProps) {
   return (
-    <div className={`glass-panel relative overflow-hidden rounded-[24px] p-5 ${className}`}>
+    <div className={`glass-panel card-elevated relative overflow-hidden rounded-[26px] p-5 ${className}`}>
       <div className={`absolute -right-8 top-[-2rem] h-24 w-24 rounded-full blur-3xl ${glowMap[accentColor]}`} />
-      <p className={`relative z-10 text-[2.1rem] font-extrabold tracking-[-0.04em] ${accentMap[accentColor]}`}>{metric}</p>
-      <p className="relative z-10 mt-1 text-sm font-semibold uppercase tracking-[0.14em] text-white/88">{label}</p>
+      <div className="absolute inset-x-5 top-0 h-px bg-white/8" />
+      <p className={`relative z-10 text-[2.25rem] font-extrabold tracking-[-0.05em] ${accentMap[accentColor]}`}>{metric}</p>
+      <p className="relative z-10 mt-1 text-[0.78rem] font-semibold uppercase tracking-[0.18em] text-white/88">{label}</p>
       {description && <p className="relative z-10 mt-3 text-sm leading-6 text-[var(--text-muted)]">{description}</p>}
     </div>
   );

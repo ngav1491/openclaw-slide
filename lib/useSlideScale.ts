@@ -1,26 +1,21 @@
 import { useEffect, useState } from 'react';
 
-const BASE_WIDTH = 1600;
-const BASE_HEIGHT = 900;
+const BASE_WIDTH = 1920;
+const BASE_HEIGHT = 1080;
 
 export function useSlideScale() {
   const [scaleProps, setScaleProps] = useState({ scale: 1, isCompact: false });
 
   useEffect(() => {
     const handleResize = () => {
-      const compactMode = window.innerWidth < 1240 || window.innerHeight < 760;
-
-      if (compactMode) {
-        setScaleProps({ scale: 1, isCompact: true });
-        return;
-      }
-
-      const width = Math.max(window.innerWidth - 48, 320);
-      const height = Math.max(window.innerHeight - 48, 320);
+      const width = Math.max(window.innerWidth - 64, 320);
+      const height = Math.max(window.innerHeight - 64, 320);
       const scaleX = width / BASE_WIDTH;
       const scaleY = height / BASE_HEIGHT;
+      const scale = Math.min(scaleX, scaleY);
+      const compactMode = window.innerWidth < 1180 || window.innerHeight < 760;
 
-      setScaleProps({ scale: Math.min(scaleX, scaleY), isCompact: false });
+      setScaleProps({ scale, isCompact: compactMode });
     };
 
     handleResize();
