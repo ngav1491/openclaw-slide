@@ -19,6 +19,8 @@ interface ImagePanelProps {
   caption?: string;
   className?: string;
   fit?: 'cover' | 'contain';
+  /** Size variant for consistent sizing across slides */
+  size?: 'sm' | 'md' | 'lg' | 'xl';
 }
 
 interface BulletListProps {
@@ -59,11 +61,19 @@ export function AccentBadge({ children, tone = 'cyan' }: AccentBadgeProps) {
   );
 }
 
-export function ImagePanel({ src, alt, caption, className = '', fit = 'cover' }: ImagePanelProps) {
+const sizeMap = {
+  sm: 'max-h-[240px]',
+  md: 'max-h-[280px]',
+  lg: 'max-h-[320px]',
+  xl: 'max-h-[340px]',
+} as const;
+
+export function ImagePanel({ src, alt, caption, className = '', fit = 'cover', size }: ImagePanelProps) {
   const [hasError, setHasError] = useState(false);
+  const sizeClass = size ? sizeMap[size] : '';
 
   return (
-    <div className={`slide-image-safe glass-panel-strong relative overflow-hidden rounded-[30px] p-3 ${className}`}>
+    <div className={`slide-image-safe glass-panel-strong relative overflow-hidden rounded-[30px] p-3 ${sizeClass} ${className}`}>
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(101,230,255,0.12),transparent_26%)]" />
       <div className="relative h-full overflow-hidden rounded-[24px] border border-white/8 bg-[var(--bg-secondary)]">
         {hasError ? (

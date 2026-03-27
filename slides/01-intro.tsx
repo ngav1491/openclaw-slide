@@ -36,7 +36,7 @@ const signalBadges = [
 export default function IntroSlide() {
   return (
     <SlideLayout hasAccentBar={false}>
-      <AnimatedContainer className="grid h-full gap-8 xl:grid-cols-[0.98fr_1.02fr]">
+      <AnimatedContainer className="grid h-full gap-8 xl:grid-cols-[1fr_1fr]">
         <div className="flex flex-col justify-between gap-7">
           <div>
             <AnimatedItem>
@@ -82,7 +82,8 @@ export default function IntroSlide() {
               src="/images/title.png"
               alt="Minh họa tổng quan OpenClaw"
               caption="Từ trái sang phải: channel, runtime, memory, tool layer và các lớp kiểm soát vận hành tạo thành một hệ thống orchestration hoàn chỉnh."
-              className="max-h-[340px]"
+              size="xl"
+              fit="cover"
             />
           </AnimatedItem>
 

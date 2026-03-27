@@ -44,7 +44,7 @@ export default function ToolSlide() {
             <BulletList items={safeguards} />
           </AnimatedItem>
 
-          <AnimatedItem className="grid gap-4 md:grid-cols-[0.95fr_1.05fr]">
+          <AnimatedItem className="grid gap-4 md:grid-cols-[1fr_1fr]">
             <MetricsCard metric="4 gates" label="Control plane" description="Parse, schema, RBAC và sandbox trước khi chạy" accentColor="cyan" />
             <MetricsCard metric="6+ tools" label="Execution surface" description="File, web, email, lịch, shell, automation" accentColor="gold" />
           </AnimatedItem>
@@ -56,7 +56,7 @@ export default function ToolSlide() {
               src="/images/tools.png"
               alt="Minh họa vòng kiểm soát thực thi công cụ"
               caption="Một tool call chỉ được phép đi tiếp khi vượt qua được các bước chuẩn hóa đầu vào, phân quyền và kiểm tra an toàn thực thi."
-              className="max-h-[280px]"
+              size="md"
               fit="contain"
             />
           </AnimatedItem>

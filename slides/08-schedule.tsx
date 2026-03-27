@@ -52,7 +52,7 @@ export default function ScheduleSlide() {
               src="/images/schedule.png"
               alt="Minh họa schedule engine và multi-agent orchestration"
               caption="Orchestrator đóng vai trò trung tâm, nhận trigger, điều phối các agent chuyên trách và tổng hợp đầu ra cuối cùng."
-              className="max-h-[280px]"
+              size="md"
               fit="contain"
             />
           </AnimatedItem>

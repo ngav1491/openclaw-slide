@@ -51,11 +51,12 @@ export default function MemorySlide() {
               src="/images/memory.png"
               alt="Minh họa hybrid memory architecture"
               caption="OpenClaw kết hợp file-based persistent memory, session context, vector retrieval và cache để duy trì ngữ cảnh vừa sâu vừa linh hoạt."
-              className="max-h-[320px]"
+              size="lg"
+              fit="cover"
             />
           </AnimatedItem>
 
-          <AnimatedItem className="grid gap-4 md:grid-cols-[0.95fr_1fr_1.05fr]">
+          <AnimatedItem className="grid gap-4 md:grid-cols-[1fr_1fr_1fr]">
             <GlassCard title="Session" subtitle="Ngữ cảnh ngắn hạn trong phiên" icon={<Clock3 size={20} />} accent="blue" compact />
             <GlassCard title="Vector store" subtitle="Semantic retrieval top-k" icon={<Layers3 size={20} />} accent="violet" compact />
             <GlassCard title="Cache layer" subtitle="Tăng tốc truy xuất và giảm lặp lại" icon={<Database size={20} />} accent="green" compact />
