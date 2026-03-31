@@ -21,7 +21,7 @@ const governanceCards = [
 export default function SecuritySlide() {
   return (
     <SlideLayout>
-      <AnimatedContainer className="grid h-full gap-7 xl:grid-cols-[0.86fr_1.14fr]">
+      <AnimatedContainer className="grid h-full gap-7 xl:grid-cols-[0.9fr_1.1fr]">
         <div className="flex flex-col gap-6">
           <AnimatedItem>
             <SlideHeader
@@ -35,9 +35,9 @@ export default function SecuritySlide() {
             <BulletList items={governancePrinciples} />
           </AnimatedItem>
 
-          <AnimatedItem className="grid gap-4 md:grid-cols-[1fr_1fr]">
-            <MetricsCard metric="4 layers" label="Governance" description="Authentication, RBAC, audit và approval workflow" accentColor="cyan" />
-            <MetricsCard metric="100% trace" label="Auditability" description="Mỗi hành động quan trọng đều có log và ngữ cảnh liên quan" accentColor="gold" />
+          <AnimatedItem className="grid gap-4 md:grid-cols-2">
+            <MetricsCard metric="4" label="Lớp governance" description="Authentication, RBAC, audit và approval workflow" accentColor="cyan" />
+            <MetricsCard metric="100%" label="Truy vết thao tác" description="Mỗi hành động quan trọng đều có log và ngữ cảnh liên quan" accentColor="gold" />
           </AnimatedItem>
         </div>
 
@@ -47,7 +47,7 @@ export default function SecuritySlide() {
               src="/images/title.png"
               alt="Minh họa lớp bảo mật và kiểm soát vận hành"
               caption="Security và governance không đứng ngoài runtime, mà tham gia trực tiếp vào routing, tool execution và quy trình phê duyệt các thao tác nhạy cảm."
-              className="h-full"
+              className="h-full min-h-[390px]"
             />
           </AnimatedItem>
 

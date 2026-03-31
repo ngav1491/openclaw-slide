@@ -34,7 +34,7 @@ const keyPoints = [
 export default function RuntimeSlide() {
   return (
     <SlideLayout>
-      <AnimatedContainer className="grid h-full gap-7 xl:grid-cols-[0.82fr_1.18fr]">
+      <AnimatedContainer className="grid h-full gap-7 xl:grid-cols-[0.86fr_1.14fr]">
         <div className="flex flex-col gap-6">
           <AnimatedItem>
             <SlideHeader
@@ -61,14 +61,14 @@ export default function RuntimeSlide() {
               src="/images/runtime.png"
               alt="Sơ đồ vòng đời xử lý request của OpenClaw"
               caption="Lifecycle 10 bước giúp OpenClaw vừa tối ưu chất lượng phản hồi vừa duy trì được khả năng kiểm soát khi tool execution và memory update cùng xảy ra trong một phiên xử lý."
-              className="h-full"
+              className="h-full min-h-[390px]"
             />
           </AnimatedItem>
 
-          <AnimatedItem className="grid gap-4 md:grid-cols-[1.15fr_0.9fr_0.95fr]">
+          <AnimatedItem className="grid gap-4 md:grid-cols-3">
             <GlassCard title="10 bước chuẩn" subtitle="Receive → Validate → Load context → Route → Execute → Respond" icon={<ArrowRightLeft size={20} />} accent="cyan" compact />
-            <GlassCard title="Tool loop" subtitle="Chỉ chạy khi schema, quyền và timeout hợp lệ." icon={<CheckCircle2 size={20} />} accent="green" compact />
-            <GlassCard title="North star" subtitle="Giảm rủi ro vận hành nhưng vẫn giữ được độ linh hoạt của agent." icon={<Sparkles size={20} />} accent="gold" compact />
+            <GlassCard title="Tool loop có kiểm soát" subtitle="Chỉ chạy khi schema, quyền và timeout hợp lệ." icon={<CheckCircle2 size={20} />} accent="green" compact />
+            <GlassCard title="Mục tiêu cuối" subtitle="Giảm rủi ro vận hành nhưng vẫn đảm bảo độ linh hoạt của agent." icon={<Sparkles size={20} />} accent="gold" compact />
           </AnimatedItem>
         </div>
       </AnimatedContainer>

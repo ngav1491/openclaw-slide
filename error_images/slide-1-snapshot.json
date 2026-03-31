@@ -1,0 +1,255 @@
+{
+  "version": 1,
+  "slideId": "slide-1",
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "order": [
+    "eyebrow",
+    "hero-title",
+    "hero-description",
+    "badge-ai-agent-orchestration",
+    "badge-private-first",
+    "badge-tool-driven-execution",
+    "badge-persistent-memory",
+    "metric-architecture",
+    "metric-lifecycle",
+    "metric-operations",
+    "image-panel",
+    "pillar-orchestration",
+    "pillar-real-world-action",
+    "pillar-enterprise-ready",
+    "mini-channel-layer",
+    "mini-memory-fabric",
+    "mini-agent-runtime"
+  ],
+  "blocks": {
+    "eyebrow": {
+      "id": "eyebrow",
+      "kind": "eyebrow",
+      "box": {
+        "x": 119.58928571428571,
+        "y": 69.48214285714286,
+        "width": 250,
+        "height": 52
+      },
+      "props": {
+        "fontSize": 14,
+        "padding": 12
+      }
+    },
+    "hero-title": {
+      "id": "hero-title",
+      "kind": "title",
+      "box": {
+        "x": 119.58928571428571,
+        "y": 122.19642857142857,
+        "width": 726.25,
+        "height": 227.88392857142858
+      },
+      "props": {
+        "fontSize": 75
+      }
+    },
+    "hero-description": {
+      "id": "hero-description",
+      "kind": "description",
+      "box": {
+        "x": 115.97321428571428,
+        "y": 364.43749999999994,
+        "width": 790,
+        "height": 112
+      },
+      "props": {
+        "fontSize": 18
+      }
+    },
+    "badge-ai-agent-orchestration": {
+      "id": "badge-ai-agent-orchestration",
+      "kind": "badge",
+      "box": {
+        "x": 114.76785714285714,
+        "y": 489.5357142857143,
+        "width": 262,
+        "height": 52
+      },
+      "props": {
+        "fontSize": 12,
+        "padding": 12
+      }
+    },
+    "badge-private-first": {
+      "id": "badge-private-first",
+      "kind": "badge",
+      "box": {
+        "x": 352.20797583956204,
+        "y": 488.30726260659014,
+        "width": 188,
+        "height": 52
+      },
+      "props": {
+        "fontSize": 12,
+        "padding": 12
+      }
+    },
+    "badge-tool-driven-execution": {
+      "id": "badge-tool-driven-execution",
+      "kind": "badge",
+      "box": {
+        "x": 502.1075902726603,
+        "y": 487.2866617538688,
+        "width": 260,
+        "height": 52
+      },
+      "props": {
+        "fontSize": 12,
+        "padding": 12
+      }
+    },
+    "badge-persistent-memory": {
+      "id": "badge-persistent-memory",
+      "kind": "badge",
+      "box": {
+        "x": 730.8430361090641,
+        "y": 485.2394988946205,
+        "width": 236,
+        "height": 52
+      },
+      "props": {
+        "fontSize": 12,
+        "padding": 12
+      }
+    },
+    "metric-architecture": {
+      "id": "metric-architecture",
+      "kind": "metric",
+      "box": {
+        "x": 108.8680913780398,
+        "y": 550.4952100221076,
+        "width": 246,
+        "height": 172
+      },
+      "props": {
+        "padding": 20
+      }
+    },
+    "metric-lifecycle": {
+      "id": "metric-lifecycle",
+      "kind": "metric",
+      "box": {
+        "x": 380.83714075165807,
+        "y": 548.1075902726602,
+        "width": 246,
+        "height": 172
+      },
+      "props": {
+        "padding": 20
+      }
+    },
+    "metric-operations": {
+      "id": "metric-operations",
+      "kind": "metric",
+      "box": {
+        "x": 651.6123802505527,
+        "y": 549.3014001473839,
+        "width": 246,
+        "height": 172
+      },
+      "props": {
+        "padding": 20
+      }
+    },
+    "image-panel": {
+      "id": "image-panel",
+      "kind": "image",
+      "box": {
+        "x": 946.960943257185,
+        "y": 96,
+        "width": 851.039056742815,
+        "height": 619.7052321296978
+      },
+      "props": {
+        "padding": 12
+      }
+    },
+    "pillar-orchestration": {
+      "id": "pillar-orchestration",
+      "kind": "card",
+      "box": {
+        "x": 107.67428150331614,
+        "y": 740.9756816507,
+        "width": 246,
+        "height": 172
+      },
+      "props": {
+        "padding": 16
+      }
+    },
+    "pillar-real-world-action": {
+      "id": "pillar-real-world-action",
+      "kind": "card",
+      "box": {
+        "x": 382.03095062638175,
+        "y": 737.3942520265291,
+        "width": 246,
+        "height": 172
+      },
+      "props": {
+        "padding": 16
+      }
+    },
+    "pillar-enterprise-ready": {
+      "id": "pillar-enterprise-ready",
+      "kind": "card",
+      "box": {
+        "x": 657.5814296241709,
+        "y": 736.2004421518055,
+        "width": 246,
+        "height": 172
+      },
+      "props": {
+        "padding": 16
+      }
+    },
+    "mini-channel-layer": {
+      "id": "mini-channel-layer",
+      "kind": "card",
+      "box": {
+        "x": 952.9299926308032,
+        "y": 733.0228445099485,
+        "width": 259.1319086219602,
+        "height": 175.58142962417097
+      },
+      "props": {
+        "padding": 16
+      }
+    },
+    "mini-memory-fabric": {
+      "id": "mini-memory-fabric",
+      "kind": "card",
+      "box": {
+        "x": 1248.7752394988945,
+        "y": 735.4104642593956,
+        "width": 251.96904937361828,
+        "height": 174.3876197494473
+      },
+      "props": {
+        "padding": 16
+      }
+    },
+    "mini-agent-runtime": {
+      "id": "mini-agent-runtime",
+      "kind": "card",
+      "box": {
+        "x": 1543.4266764922625,
+        "y": 730.6352247605012,
+        "width": 246,
+        "height": 172
+      },
+      "props": {
+        "padding": 16
+      }
+    }
+  }
+}

@@ -2,10 +2,11 @@ import { useEffect, useState, useCallback, useRef } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { slideManifest } from './slides';
 import { LayoutGrid, X, ChevronLeft, ChevronRight } from 'lucide-react';
+import Slide1EditorPage from './editor/slide1/Slide1EditorPage';
 
 const sectionManifest = [
-  { label: 'Foundation', range: [0, 2], color: 'var(--accent-cyan)' },
-  { label: 'Runtime', range: [3, 7], color: 'var(--accent-blue)' },
+  { label: 'Foundation', range: [0, 1], color: 'var(--accent-cyan)' },
+  { label: 'Runtime', range: [2, 7], color: 'var(--accent-blue)' },
   { label: 'Governance', range: [8, 12], color: 'var(--accent-violet)' },
 ] as const;
 
@@ -133,11 +134,19 @@ function KeyboardHints({ show }: { show: boolean }) {
 }
 
 export default function App() {
+  const [routeHash, setRouteHash] = useState(() => window.location.hash);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [showOverview, setShowOverview] = useState(false);
   const [showKeyboardHints, setShowKeyboardHints] = useState(false);
   const touchStartX = useRef<number | null>(null);
   const prefersReducedMotion = useReducedMotion();
+  const isEditorRoute = routeHash === '#/editor/slide-1';
+
+  useEffect(() => {
+    const handleHashChange = () => setRouteHash(window.location.hash);
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
 
   const goToSlide = useCallback((index: number) => {
     setCurrentSlide(Math.max(0, Math.min(slideManifest.length - 1, index)));
@@ -148,6 +157,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    if (isEditorRoute) return;
     // Show keyboard hints briefly on first load
     const timer = setTimeout(() => setShowKeyboardHints(true), 1000);
     const hideTimer = setTimeout(() => setShowKeyboardHints(false), 5000);
@@ -155,9 +165,10 @@ export default function App() {
       clearTimeout(timer);
       clearTimeout(hideTimer);
     };
-  }, []);
+  }, [isEditorRoute]);
 
   useEffect(() => {
+    if (isEditorRoute) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       // Don't trigger navigation when typing in inputs
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
@@ -217,14 +228,16 @@ export default function App() {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [currentSlide, goToSlide, showOverview, toggleOverview]);
+  }, [currentSlide, goToSlide, isEditorRoute, showOverview, toggleOverview]);
 
   // Touch/swipe support for mobile
   const handleTouchStart = (e: React.TouchEvent) => {
+    if (isEditorRoute) return;
     touchStartX.current = e.touches[0].clientX;
   };
 
   const handleTouchEnd = (e: React.TouchEvent) => {
+    if (isEditorRoute) return;
     if (touchStartX.current === null) return;
 
     const touchEndX = e.changedTouches[0].clientX;
@@ -245,6 +258,7 @@ export default function App() {
   };
 
   const handleClick = (e: React.MouseEvent) => {
+    if (isEditorRoute) return;
     const target = e.target as HTMLElement;
     if (target.closest('[data-no-nav="true"]') || target.closest('button')) return;
     if (showOverview) return;
@@ -256,6 +270,10 @@ export default function App() {
       goToSlide(currentSlide - 1);
     }
   };
+
+  if (isEditorRoute) {
+    return <Slide1EditorPage />;
+  }
 
   const current = slideManifest[currentSlide];
   const CurrentSlideComponent = current.component;

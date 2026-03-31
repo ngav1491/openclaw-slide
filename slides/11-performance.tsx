@@ -20,7 +20,7 @@ const performanceCards = [
 export default function PerformanceSlide() {
   return (
     <SlideLayout>
-      <AnimatedContainer className="grid h-full gap-7 xl:grid-cols-[0.98fr_1.02fr]">
+      <AnimatedContainer className="grid h-full gap-7 xl:grid-cols-[0.88fr_1.12fr]">
         <div className="flex flex-col gap-6">
           <AnimatedItem>
             <SlideHeader
@@ -48,18 +48,17 @@ export default function PerformanceSlide() {
               src="/images/summary.png"
               alt="Minh họa các trụ cột hiệu năng của OpenClaw"
               caption="Hiệu năng được tối ưu ở nhiều lớp: routing, memory, cache và công cụ thực thi song song, thay vì chỉ tối ưu một mô hình đơn lẻ."
-              className="image-panel-compact h-full"
-              fit="contain"
+              className="h-full min-h-[390px]"
             />
           </AnimatedItem>
 
-          <AnimatedItem className="grid gap-4 xl:grid-cols-[1.08fr_0.92fr]">
+          <AnimatedItem className="grid gap-4 xl:grid-cols-[1fr_auto]">
             <div className="grid gap-4 md:grid-cols-3 xl:grid-cols-1">
               {performanceCards.map((card) => (
                 <GlassCard key={card.title} title={card.title} subtitle={card.subtitle} icon={card.icon} accent={card.accent} compact />
               ))}
             </div>
-            <div className="glass-panel rounded-[26px] p-5 min-w-[240px]">
+            <div className="glass-panel rounded-[26px] p-5 min-w-[260px]">
               <div className="mb-4 flex items-center gap-3">
                 <div className="rounded-2xl bg-[var(--accent-gold)]/12 p-3 text-[var(--accent-gold)]">
                   <Coins size={20} />

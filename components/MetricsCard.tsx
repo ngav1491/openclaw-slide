@@ -4,6 +4,9 @@ interface MetricsCardProps {
   description?: string;
   accentColor?: 'cyan' | 'blue' | 'violet' | 'green' | 'gold';
   className?: string;
+  metricFontSize?: number;
+  labelFontSize?: number;
+  descriptionFontSize?: number;
 }
 
 const accentMap = {
@@ -28,14 +31,17 @@ export function MetricsCard({
   description,
   accentColor = 'cyan',
   className = '',
+  metricFontSize,
+  labelFontSize,
+  descriptionFontSize,
 }: MetricsCardProps) {
   return (
-    <div className={`glass-panel card-elevated relative overflow-hidden rounded-[26px] p-5 ${className}`}>
+    <div className={`glass-panel card-elevated relative overflow-hidden rounded-[var(--radius-2xl)] p-5 ${className}`}>
       <div className={`absolute -right-8 top-[-2rem] h-24 w-24 rounded-full blur-3xl ${glowMap[accentColor]}`} />
       <div className="absolute inset-x-5 top-0 h-px bg-white/8" />
-      <p className={`relative z-10 text-[2.25rem] font-extrabold tracking-[-0.05em] ${accentMap[accentColor]}`}>{metric}</p>
-      <p className="relative z-10 mt-1 text-[0.78rem] font-semibold uppercase tracking-[0.18em] text-white/88">{label}</p>
-      {description && <p className="relative z-10 mt-3 text-sm leading-6 text-[var(--text-muted)]">{description}</p>}
+      <p className={`relative z-10 break-words whitespace-pre-wrap font-extrabold tracking-[-0.05em] ${accentMap[accentColor]}`} style={{ fontSize: metricFontSize ? `${metricFontSize}px` : undefined }}>{metric}</p>
+      <p className="relative z-10 mt-1 break-words whitespace-pre-wrap font-semibold uppercase tracking-[0.18em] text-white/88" style={{ fontSize: labelFontSize ? `${labelFontSize}px` : undefined }}>{label}</p>
+      {description && <p className="relative z-10 mt-3 break-words whitespace-pre-wrap leading-6 text-[var(--text-muted)]" style={{ fontSize: descriptionFontSize ? `${descriptionFontSize}px` : undefined }}>{description}</p>}
     </div>
   );
 }

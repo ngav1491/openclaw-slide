@@ -23,7 +23,7 @@ const channelBadges = ['API-first', 'Streaming-ready', 'Webhook automation', 'Om
 export default function ApiChannelsSlide() {
   return (
     <SlideLayout>
-      <AnimatedContainer className="grid h-full gap-7 xl:grid-cols-[0.84fr_1.16fr]">
+      <AnimatedContainer className="grid h-full gap-7 xl:grid-cols-[0.88fr_1.12fr]">
         <div className="flex flex-col gap-6">
           <AnimatedItem>
             <SlideHeader
@@ -52,7 +52,7 @@ export default function ApiChannelsSlide() {
               src="/images/agenda.png"
               alt="Minh họa các kênh giao tiếp và tích hợp OpenClaw"
               caption="Một runtime có thể đồng thời phục vụ UI người dùng, webhook nghiệp vụ, REST integration và các bot channel, trong khi vẫn dùng chung cùng policy và memory."
-              className="h-full"
+              className="h-full min-h-[390px]"
             />
           </AnimatedItem>
 

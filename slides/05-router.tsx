@@ -21,7 +21,7 @@ const providers = [
 export default function ProviderRouterSlide() {
   return (
     <SlideLayout>
-      <AnimatedContainer className="grid h-full gap-7 xl:grid-cols-[0.9fr_1.1fr]">
+      <AnimatedContainer className="grid h-full gap-7 xl:grid-cols-[0.88fr_1.12fr]">
         <div className="flex flex-col gap-6">
           <AnimatedItem>
             <SlideHeader
@@ -35,7 +35,7 @@ export default function ProviderRouterSlide() {
             <BulletList items={rules} />
           </AnimatedItem>
 
-          <AnimatedItem className="glass-panel-strong rounded-[28px] p-5">
+          <AnimatedItem className="glass-panel rounded-[26px] p-5">
             <div className="flex flex-wrap gap-3">
               <AccentBadge tone="cyan">Complex reasoning</AccentBadge>
               <AccentBadge tone="green">Sensitive data</AccentBadge>
@@ -55,7 +55,7 @@ export default function ProviderRouterSlide() {
               src="/images/router.png"
               alt="Minh họa routing strategy"
               caption="Router không chỉ quyết định model nào mạnh hơn, mà còn quyết định model nào phù hợp nhất với yêu cầu về chất lượng, độ nhạy dữ liệu và chi phí xử lý."
-              className="h-full"
+              className="h-full min-h-[390px]"
             />
           </AnimatedItem>
 
